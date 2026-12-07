@@ -22,6 +22,7 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.kotlinx.serialization)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.javax.inject)
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
