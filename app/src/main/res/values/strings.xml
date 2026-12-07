@@ -1,6 +1,12 @@
 <resources>
     <string name="app_name">Destination Search</string>
 
+    <string name="search_label">Buscar destino</string>
+    <string name="search_hint">Escribe al menos 3 letras para buscar una ciudad o un pueblo.</string>
+    <string name="search_empty">No hay resultados para «%1$s».</string>
+    <string name="search_loading">Buscando destinos</string>
+    <string name="retry">Reintentar</string>
+
     <string name="error_network">No hay conexión. Revisa tu red e inténtalo de nuevo.</string>
     <string name="error_server">El servicio no está disponible ahora mismo.</string>
     <string name="error_not_found">No se ha encontrado el destino.</string>
