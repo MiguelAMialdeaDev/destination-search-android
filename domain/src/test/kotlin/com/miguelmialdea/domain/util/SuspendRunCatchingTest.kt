@@ -1,11 +1,11 @@
 package com.miguelmialdea.domain.util
 
+import java.io.IOException
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.io.IOException
-import kotlin.coroutines.cancellation.CancellationException
 
 class SuspendRunCatchingTest {
     @Test
@@ -33,7 +33,9 @@ class SuspendRunCatchingTest {
 
     @Test
     fun `mapFailure transforms the error and keeps success`() {
-        val failure = Result.failure<Int>(IOException("boom")).mapFailure { IllegalStateException(it) }
+        val failure = Result.failure<Int>(IOException("boom")).mapFailure {
+            IllegalStateException(it)
+        }
         val success = Result.success(1).mapFailure { IllegalStateException(it) }
 
         assertTrue(failure.exceptionOrNull() is IllegalStateException)
