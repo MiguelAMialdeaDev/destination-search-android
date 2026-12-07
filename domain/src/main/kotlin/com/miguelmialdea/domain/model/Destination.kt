@@ -10,5 +10,5 @@ data class Destination(
     val longitude: Double,
     val timezone: String?,
     val population: Long?,
-    val elevation: Double
+    val elevation: Double?
 )
