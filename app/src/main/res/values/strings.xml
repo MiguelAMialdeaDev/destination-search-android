@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Destination Search</string>
+
+    <string name="error_network">No hay conexión. Revisa tu red e inténtalo de nuevo.</string>
+    <string name="error_server">El servicio no está disponible ahora mismo.</string>
+    <string name="error_not_found">No se ha encontrado el destino.</string>
+    <string name="error_unknown">Algo ha fallado. Inténtalo de nuevo.</string>
 </resources>
