@@ -6,6 +6,7 @@
     <string name="search_empty">No hay resultados para «%1$s».</string>
     <string name="search_loading">Buscando destinos</string>
     <string name="retry">Reintentar</string>
+    <string name="search_popular_title">Destinos populares</string>
 
     <string name="error_network">No hay conexión. Revisa tu red e inténtalo de nuevo.</string>
     <string name="error_server">El servicio no está disponible ahora mismo.</string>
