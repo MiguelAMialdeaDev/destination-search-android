@@ -1,8 +1,5 @@
 package com.miguelmialdea.destinationsearch.feature.search
 
-import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,26 +8,22 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.miguelmialdea.destinationsearch.R
+import com.miguelmialdea.destinationsearch.ui.components.CenteredMessage
+import com.miguelmialdea.destinationsearch.ui.components.ErrorContent
+import com.miguelmialdea.destinationsearch.ui.components.LoadingContent
 import com.miguelmialdea.destinationsearch.ui.theme.DestinationSearchTheme
 
 @Composable
@@ -65,7 +58,7 @@ fun SearchScreen(
             when (state) {
                 SearchUiState.Idle -> CenteredMessage(R.string.search_hint)
 
-                SearchUiState.Loading -> LoadingContent()
+                SearchUiState.Loading -> LoadingContent(stringResource(R.string.search_loading))
 
                 is SearchUiState.Empty -> CenteredMessage(R.string.search_empty, state.query)
 
@@ -88,54 +81,6 @@ private fun DestinationList(items: List<DestinationItemUi>, onDestinationClick: 
                 Text(item.title)
             }
             HorizontalDivider()
-        }
-    }
-}
-
-@Composable
-private fun LoadingContent() {
-    val description = stringResource(R.string.search_loading)
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(
-            modifier = Modifier.semantics {
-                contentDescription = description
-            }
-        )
-    }
-}
-
-@Composable
-private fun CenteredMessage(@StringRes messageRes: Int, vararg args: Any) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(32.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = stringResource(messageRes, *args),
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center
-        )
-    }
-}
-
-@Composable
-private fun ErrorContent(@StringRes messageRes: Int, onRetry: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(32.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = stringResource(messageRes),
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center
-        )
-        Button(onClick = onRetry) {
-            Text(stringResource(R.string.retry))
         }
     }
 }

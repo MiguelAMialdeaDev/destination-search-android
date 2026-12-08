@@ -21,4 +21,19 @@
     <string name="weather_snow">Nieve</string>
     <string name="weather_thunderstorm">Tormenta</string>
     <string name="weather_unknown">Tiempo no disponible</string>
+
+    <string name="back">Volver</string>
+    <string name="detail_loading">Cargando destino</string>
+    <string name="detail_weather_title">Tiempo ahora</string>
+    <string name="detail_temperature">%1$.1f °C</string>
+    <string name="detail_wind">Viento: %1$.0f km/h</string>
+    <string name="detail_info_title">Información</string>
+    <string name="detail_latitude">Latitud</string>
+    <string name="detail_longitude">Longitud</string>
+    <string name="detail_degrees_value">%1$.4f°</string>
+    <string name="detail_population">Población</string>
+    <string name="detail_population_value">%1$,d habitantes</string>
+    <string name="detail_elevation">Altitud</string>
+    <string name="detail_elevation_value">%1$.0f m</string>
+    <string name="detail_timezone">Zona horaria</string>
 </resources>
