@@ -14,6 +14,7 @@ class FakeDestinationRepository : DestinationRepository {
 
     val searchedQueries = mutableListOf<String>()
     val cancelledQueries = mutableListOf<String>()
+    val requestedDetailIds = mutableListOf<Long>()
 
     var detailResult: Result<DestinationDetail> = Result.failure(DomainError.NotFound())
 
@@ -29,7 +30,10 @@ class FakeDestinationRepository : DestinationRepository {
         return Result.success(results[query].orEmpty())
     }
 
-    override suspend fun detail(id: Long): Result<DestinationDetail> = detailResult
+    override suspend fun detail(id: Long): Result<DestinationDetail> {
+        requestedDetailIds += id
+        return detailResult
+    }
 }
 
 fun destination(id: Long, name: String) = Destination(
