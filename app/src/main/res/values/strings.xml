@@ -11,4 +11,14 @@
     <string name="error_server">El servicio no está disponible ahora mismo.</string>
     <string name="error_not_found">No se ha encontrado el destino.</string>
     <string name="error_unknown">Algo ha fallado. Inténtalo de nuevo.</string>
+
+    <string name="weather_clear">Despejado</string>
+    <string name="weather_partly_cloudy">Parcialmente nublado</string>
+    <string name="weather_overcast">Nublado</string>
+    <string name="weather_fog">Niebla</string>
+    <string name="weather_drizzle">Llovizna</string>
+    <string name="weather_rain">Lluvia</string>
+    <string name="weather_snow">Nieve</string>
+    <string name="weather_thunderstorm">Tormenta</string>
+    <string name="weather_unknown">Tiempo no disponible</string>
 </resources>
