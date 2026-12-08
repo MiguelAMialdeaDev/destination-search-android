@@ -1,5 +1,6 @@
 package com.miguelmialdea.destinationsearch.feature.search
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,6 +11,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -56,7 +58,11 @@ fun SearchScreen(
             )
 
             when (state) {
-                SearchUiState.Idle -> CenteredMessage(R.string.search_hint)
+                SearchUiState.Idle -> DestinationList(
+                    items = PopularDestinations,
+                    onDestinationClick = onDestinationClick,
+                    header = { PopularDestinationsHeader() }
+                )
 
                 SearchUiState.Loading -> LoadingContent(stringResource(R.string.search_loading))
 
@@ -71,8 +77,13 @@ fun SearchScreen(
 }
 
 @Composable
-private fun DestinationList(items: List<DestinationItemUi>, onDestinationClick: (Long) -> Unit) {
+private fun DestinationList(
+    items: List<DestinationItemUi>,
+    onDestinationClick: (Long) -> Unit,
+    header: (@Composable () -> Unit)? = null
+) {
     LazyColumn(modifier = Modifier.fillMaxSize()) {
+        header?.let { content -> item { content() } }
         items(items, key = { it.id }) { item ->
             ListItem(
                 onClick = { onDestinationClick(item.id) },
@@ -82,6 +93,24 @@ private fun DestinationList(items: List<DestinationItemUi>, onDestinationClick: 
             }
             HorizontalDivider()
         }
+    }
+}
+
+@Composable
+private fun PopularDestinationsHeader() {
+    Column(
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.search_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            text = stringResource(R.string.search_popular_title),
+            style = MaterialTheme.typography.titleMedium
+        )
     }
 }
 
@@ -125,6 +154,20 @@ private fun SearchScreenErrorPreview() {
         SearchScreen(
             query = "madrid",
             state = SearchUiState.Error(R.string.error_network),
+            onQueryChange = {},
+            onRetry = {},
+            onDestinationClick = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SearchScreenIdlePreview() {
+    DestinationSearchTheme {
+        SearchScreen(
+            query = "",
+            state = SearchUiState.Idle,
             onQueryChange = {},
             onRetry = {},
             onDestinationClick = {}
