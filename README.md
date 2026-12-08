@@ -30,6 +30,8 @@ Requirements: a recent Android Studio and JDK 17. The app runs on Android 8.0 (A
 ./gradlew ktlintCheck test assembleDebug  # what CI runs
 ```
 
+To try it without building, install the APK attached to the [v1.0.0 release](https://github.com/MiguelAMialdeaDev/destination-search-android/releases/tag/v1.0.0).
+
 ## Architecture
 
 Three Gradle modules:
